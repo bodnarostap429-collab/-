@@ -1,14 +1,30 @@
-class Book:
-    def __init__(self, title, author, year):
-        self.title = title
-        self.author = author
-        self.year = year
-
-    def get_age(self):
-        current_year = datetime.now().year
-        age = current_year - self.year
-        return age
+class Character:
+    def __init__(self, name, health):
+        self.name = name
+        self.health = health
 
 
-book1 = Book("Python = road in poor", "Andriy Kotenko", "1999")
-print(book1.get_age())
+    def attack(self):
+        pass
+
+class Hero(Character):
+    def __init__(self, name, weapon, health):
+        super().__init__(name, health)
+        self.weapon = weapon
+
+    def attack(self):
+        print(f"{self.name} attacks with {self.weapon}")
+
+class Enemy(Character):
+    def __init__(self, name, health, damage):
+        super().__init__(name, health)
+        self.damage = damage
+
+    def attack(self):
+        print(f"{self.name} deals {self.damage} damage!")
+
+hero = Hero("Heroic Hero", "sword", 100)
+hero.attack()
+
+enemy = Enemy("Evil Enemy", 50, 10 )
+enemy.attack()

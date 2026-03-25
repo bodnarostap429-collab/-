@@ -1,12 +1,12 @@
-import requests
+import turtle
 
-rq = requests
-print(requests.__name__)
+rq = turtle
+print(turtle.__name__)
 print(rq.__name__)
 
-intro_list = []
+turtle_list = []
 
-for method in dir(intro_list):
+for method in dir(turtle_list):
     print(method)
 
 data = "text"
